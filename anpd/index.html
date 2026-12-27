@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANPD 2027 — Estudos do Gleisson</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f1ea;color:#1d2a33}
+header{background:#dcebf5;border-bottom:1px solid #b9d2e4;padding:18px 16px}h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#44586a;font-size:14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:1px solid #e2ddd2;position:sticky;top:0;z-index:5}
+nav button{border:1px solid #b9d2e4;background:#fff;padding:9px 14px;font-size:15px;cursor:pointer;border-radius:0}
+nav button.ativo{background:#2e5f7a;color:#fff}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #e2ddd2;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:18px}h3{margin:16px 0 6px;font-size:16px}
+button.acao{background:#2e5f7a;color:#fff;border:0;padding:12px 18px;font-size:16px;cursor:pointer;border-radius:0}
+button.sec{background:#fff;color:#2e5f7a;border:1px solid #2e5f7a;padding:11px 16px;font-size:15px;cursor:pointer;border-radius:0}
+select,input{padding:10px;font-size:15px;border:1px solid #b9d2e4;border-radius:0;background:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{background:#eef5fa;border:1px solid #d3e4f0;padding:12px}.kpi b{font-size:22px;display:block}.kpi span{font-size:13px;color:#44586a}
+.materia{font-size:13px;color:#2e5f7a;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.pergunta{font-size:19px;line-height:1.5;margin:10px 0 16px}
+.respostas{display:flex;gap:10px;flex-wrap:wrap}
+.respostas button{flex:1;min-width:110px;padding:16px;font-size:17px;cursor:pointer;border-radius:0;border:2px solid #b9d2e4;background:#fff}
+.respostas button.sel{border-color:#2e5f7a;background:#dcebf5;font-weight:700}
+.feedback{margin-top:14px;padding:12px;border-left:5px solid #999;background:#faf8f2;line-height:1.5}
+.feedback.ok{border-color:#2e7d4f}.feedback.erro{border-color:#b23a3a}
+.barra{height:10px;background:#e8e2d4;margin:8px 0}.barra i{display:block;height:100%;background:#2e5f7a}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #eee5d5;padding:8px 6px;text-align:left}
+textarea{width:100%;min-height:260px;padding:12px;font-size:16px;line-height:1.6;border:1px solid #b9d2e4;border-radius:0;font-family:inherit}
+label.chk{display:block;padding:7px 0;font-size:15px;line-height:1.4}
+.oculto{display:none}.pequeno{font-size:13px;color:#5a6b78;line-height:1.5}
+</style></head><body>
+<header><h1>🎯 ANPD 2027 — Especialista em Regulação de Proteção de Dados</h1>
+<p>Formação Dados e Regulação • Cebraspe • Prova 18/04/2027 • <span id="dias"></span></p></header>
+<nav>
+<button data-aba="inicio" class="ativo">Início</button><button data-aba="plano">Plano</button>
+<button data-aba="treino">Treino</button><button data-aba="simulado">Simulado</button>
+<button data-aba="discursiva">Discursiva</button><button data-aba="progresso">Progresso</button>
+</nav>
+<main>
+<section id="aba-inicio">
+<div class="card"><h2>Seu painel</h2><div class="kpis">
+<div class="kpi"><b id="k-respondidas">0</b><span>itens respondidos</span></div>
+<div class="kpi"><b id="k-liquido">0</b><span>pontos líquidos (+1/−1)</span></div>
+<div class="kpi"><b id="k-aproveit">—</b><span>aproveitamento líquido</span></div>
+<div class="kpi"><b id="k-simulados">0</b><span>simulados feitos</span></div>
+</div>
+<p class="pequeno">Meta de prova: <b>84+ pontos líquidos em 120</b> na objetiva e <b>32+/40</b> na discursiva (que vale ×3 na classificação). Regra de ouro do Cebraspe: erro vale −1, branco vale 0. Na dúvida real, deixe em branco.</p>
+<p><button class="acao" onclick="ir('treino')">Treinar agora</button> <button class="sec" onclick="ir('simulado')">Fazer simulado</button></p></div>
+<div class="card"><h2>Datas que importam</h2>
+<table><tr><td>Inscrições (Cebraspe)</td><td><b>28/12/2026 a 25/01/2027</b> — taxa R$ 160</td></tr>
+<tr><td>Pagamento da taxa</td><td>até 19/02/2027</td></tr>
+<tr><td>Locais de prova</td><td>02/04/2027</td></tr>
+<tr><td>Prova objetiva + discursiva</td><td><b>18/04/2027, tarde, 5h</b></td></tr>
+<tr><td>Cargo</td><td>Dados e Regulação — 10 vagas + CR (limite 66)</td></tr>
+<tr><td>Salário inicial</td><td>R$ 17.726,42 + auxílio (~R$ 18.918)</td></tr></table></div>
+</section>
+
+<section id="aba-plano" class="oculto">
+<div class="card"><h2>Plano de 16 semanas</h2>
+<p class="pequeno">Pressuposto: ~2h/dia seg–sex + 4h sábado + domingo leve. Distribuição: específicos de dados 45% • LGPD 20% • português 12% • regulação/adm/ética 13% • discursiva 10%.</p>
+<h3>Fase 1 — Fundação (28/12 a 25/01)</h3>
+<label class="chk"><input type="checkbox" data-plano="inscricao"> Fazer a inscrição no Cebraspe (Cargo 1 — Dados e Regulação)</label>
+<label class="chk"><input type="checkbox" data-plano="lgpd1"> Ler a LGPD inteira 1× com marcações</label>
+<label class="chk"><input type="checkbox" data-plano="diag"> Simulado diagnóstico aqui no app e anotar fraquezas</label>
+<label class="chk"><input type="checkbox" data-plano="est1"> Estatística descritiva + probabilidade</label>
+<label class="chk"><input type="checkbox" data-plano="py1"> Python: estruturas, funções, arquivos, exceções</label>
+<label class="chk"><input type="checkbox" data-plano="port1"> Português: interpretação, coesão e reescrita (30 itens/semana)</label>
+<h3>Fase 2 — Aprofundamento (26/01 a 28/02)</h3>
+<label class="chk"><input type="checkbox" data-plano="inf"> Inferência: intervalos, testes, significância × relevância</label>
+<label class="chk"><input type="checkbox" data-plano="reg"> Regressão, ANOVA, correlação × causalidade</label>
+<label class="chk"><input type="checkbox" data-plano="ml"> ML/IA: validação, vazamento, métricas, redes neurais, LLM, agentes</label>
+<label class="chk"><input type="checkbox" data-plano="cd"> Ciência de dados: SQL, modelagem dimensional, BI, governança</label>
+<label class="chk"><input type="checkbox" data-plano="eco"> Economia da regulação: falhas de mercado, captura, AIR/ARR, sandbox</label>
+<label class="chk"><input type="checkbox" data-plano="eca"> ECA Digital, Marco Civil e resoluções da ANPD</label>
+<label class="chk"><input type="checkbox" data-plano="adm"> Direito administrativo enxuto + Lei 13.848/2019 + LINDB</label>
+<h3>Fase 3 — Reta final (01/03 a 04/04)</h3>
+<label class="chk"><input type="checkbox" data-plano="q400"> 400+ itens por semana, só questões e lei seca</label>
+<label class="chk"><input type="checkbox" data-plano="sim"> 1 simulado completo por semana (domingo à tarde)</label>
+<label class="chk"><input type="checkbox" data-plano="erros"> Refazer itens errados após 7 e 21 dias</label>
+<h3>Fase 4 — Semana da prova (05/04 a 18/04)</h3>
+<label class="chk"><input type="checkbox" data-plano="resumos"> Resumos de 1 página por matéria + lei seca LGPD</label>
+<label class="chk"><input type="checkbox" data-plano="logistica"> Local de prova, documento, caneta preta transparente</label>
+</div>
+<div class="card"><h2>Rotina diária (2h)</h2>
+<table><tr><td>50 min</td><td>Específicos de dados — teoria curta + 20 itens</td></tr>
+<tr><td>30 min</td><td>LGPD / proteção de dados — lei seca + 10 itens</td></tr>
+<tr><td>25 min</td><td>Português ou regulação/adm (alternar)</td></tr>
+<tr><td>15 min</td><td>Revisão dos erros do dia anterior</td></tr></table></div>
+</section>
+
+<section id="aba-treino" class="oculto">
+<div class="card"><h2>Treino por matéria</h2>
+<p><select id="treino-materia"></select> <button class="acao" onclick="iniciarTreino()">Começar</button></p>
+<div id="treino-area"></div></div>
+</section>
+
+<section id="aba-simulado" class="oculto">
+<div class="card"><h2>Simulado estilo Cebraspe</h2>
+<p class="pequeno">Itens embaralhados de todas as matérias, sem gabarito até o fim. Acerto +1, erro −1, branco 0. Use “Branco” quando não tiver convicção — é estratégia, não derrota.</p>
+<p><select id="sim-qtd"><option value="30">30 itens (diagnóstico)</option><option value="60">60 itens</option><option value="90">90 itens (banco todo)</option></select>
+<button class="acao" onclick="iniciarSimulado()">Começar simulado</button></p>
+<div id="sim-area"></div></div>
+</section>
+
+<section id="aba-discursiva" class="oculto">
+<div class="card"><h2>Discursiva — 20 linhas, vale ×3</h2>
+<p class="pequeno">Na prova são 2 textos de até 20 linhas (20 pontos cada): redação sobre os básicos + situação-problema dos específicos. Treine 1 por semana, cronometrado.</p>
+<p><select id="disc-tema"></select> <button class="sec" onclick="novoTema()">Sortear tema</button></p>
+<p class="pergunta" id="disc-enunciado"></p>
+<textarea id="disc-texto" placeholder="Escreva aqui seu texto (meta: 18–20 linhas, introdução com tese, 2 parágrafos de desenvolvimento, conclusão com proposta)"></textarea>
+<p class="pequeno"><span id="disc-contagem">0 palavras</span> • <span id="disc-tempo">00:00</span> <button class="sec" onclick="cronometro()">Iniciar/pausar cronômetro</button> <button class="sec" onclick="salvarDiscursiva()">Salvar texto</button></p>
+<h3>Checklist antes de entregar</h3>
+<label class="chk"><input type="checkbox"> Respondi exatamente o que o enunciado pediu?</label>
+<label class="chk"><input type="checkbox"> Citei a norma certa (artigo/lei/resolução)?</label>
+<label class="chk"><input type="checkbox"> Conectei com dados/regulação (minha formação)?</label>
+<label class="chk"><input type="checkbox"> Conclusão com proposta concreta?</label>
+<label class="chk"><input type="checkbox"> Revisei concordância, crase e pontuação?</label>
+<div id="disc-salvos"></div></div>
+</section>
+
+<section id="aba-progresso" class="oculto">
+<div class="card"><h2>Progresso por matéria</h2><div id="prog-materias"></div></div>
+<div class="card"><h2>Histórico de simulados</h2><div id="prog-simulados"></div>
+<p><button class="sec" onclick="if(confirm('Apagar todo o progresso salvo neste aparelho?')){localStorage.removeItem('anpd');location.reload()}">Zerar progresso</button></p></div>
+</section>
+</main>
+<script>
+const BANCO=[{"m": "LGPD", "q": "Dado pessoal anonimizado não é considerado dado pessoal para os fins da LGPD, salvo se o processo de anonimização puder ser revertido com esforços razoáveis.", "g": true, "e": "Art. 12 da LGPD: dado anonimizado sai do escopo, exceto reversão com esforços razoáveis."}, {"m": "LGPD", "q": "O consentimento é a única base legal para o tratamento de dados pessoais na LGPD.", "g": false, "e": "Art. 7º traz 10 bases legais: consentimento, obrigação legal, políticas públicas, estudos, contrato, processo, vida, tutela da saúde, legítimo interesse e proteção do crédito."}, {"m": "LGPD", "q": "O legítimo interesse pode ser usado para tratamento de dados pessoais sensíveis.", "g": false, "e": "Dados sensíveis têm bases próprias no art. 11; legítimo interesse não está entre elas."}, {"m": "LGPD", "q": "Dados de saúde não são considerados dados pessoais sensíveis pela LGPD.", "g": false, "e": "Art. 5º, II: origem racial/étnica, convicção religiosa, opinião política, filiação sindical, saúde, vida sexual, dado genético e biométrico."}, {"m": "LGPD", "q": "O titular só pode revogar o consentimento após 12 meses, mediante manifestação expressa, por procedimento gratuito e facilitado.", "g": false, "e": "Art. 8º, §5º da LGPD."}, {"m": "LGPD", "q": "A ANPD pode aplicar multa de até 2% do faturamento no Brasil, limitada a R$ 50 milhões por infração.", "g": true, "e": "Art. 52, II da LGPD."}, {"m": "LGPD", "q": "O encarregado pelo tratamento de dados pessoais (DPO) deve ser, obrigatoriamente, pessoa jurídica.", "g": false, "e": "Art. 5º, VIII: pessoa natural ou jurídica indicada pelo controlador."}, {"m": "LGPD", "q": "O operador responde solidariamente pelos danos causados pelo tratamento quando descumprir as obrigações da LGPD ou não seguir as instruções lícitas do controlador.", "g": true, "e": "Art. 42, §1º, I da LGPD."}, {"m": "LGPD", "q": "O tratamento de dados pessoais de crianças deve ser realizado com consentimento específico e em destaque dado por pelo menos um dos pais ou responsável legal.", "g": true, "e": "Art. 14, §1º da LGPD (ressalvadas hipóteses legais)."}, {"m": "LGPD", "q": "A comunicação de incidente de segurança à ANPD e ao titular é obrigatória para qualquer incidente, mesmo sem risco ou dano relevante.", "g": false, "e": "Art. 48: comunicação quando o incidente puder acarretar risco ou dano relevante."}, {"m": "LGPD", "q": "A portabilidade dos dados a outro fornecedor é vedada ao titular, observados os segredos comercial e industrial.", "g": false, "e": "Art. 18, V da LGPD."}, {"m": "LGPD", "q": "O relatório de impacto à proteção de dados pessoais pode ser exigido pela ANPD do controlador.", "g": true, "e": "Art. 38 da LGPD."}, {"m": "LGPD", "q": "A transferência internacional de dados é proibida pela LGPD em qualquer hipótese.", "g": false, "e": "Art. 33 permite hipóteses como país com nível adequado, cláusulas-padrão, consentimento específico etc."}, {"m": "LGPD", "q": "Princípios da LGPD incluem finalidade, adequação, necessidade, transparência, segurança e responsabilização.", "g": true, "e": "Art. 6º lista os princípios do tratamento."}, {"m": "LGPD", "q": "Compete à ANPD zelar pela proteção dos dados pessoais e fiscalizar o cumprimento da LGPD.", "g": true, "e": "Art. 55-J da LGPD: competências da ANPD."}, {"m": "LGPD", "q": "O Marco Civil da Internet estabelece a neutralidade de rede como princípio do uso da internet no Brasil.", "g": true, "e": "Lei 12.965/2014, art. 3º, IV e art. 9º."}, {"m": "Português", "q": "Na frase 'Os dados foram analisados pela equipe', a voz é ativa e o sujeito é 'a equipe'.", "g": false, "e": "Sujeito paciente + verbo ser + particípio = voz passiva analítica."}, {"m": "Português", "q": "Em 'Fazem dois anos que ele estuda', o verbo fazer está empregado corretamente na norma culta.", "g": false, "e": "Fazer indicando tempo decorrido é impessoal: 'Faz dois anos'."}, {"m": "Português", "q": "O emprego da crase em 'Ele se referiu à LGPD' está correto.", "g": true, "e": "Referir-se a + a (artigo) = à."}, {"m": "Português", "q": "Na frase 'Houveram muitos inscritos', a concordância está correta.", "g": false, "e": "Haver existencial é impessoal: 'Houve muitos inscritos'."}, {"m": "Português", "q": "'Onde' pode substituir 'em que' em qualquer contexto, sem prejuízo gramatical.", "g": false, "e": "Onde indica lugar físico; para outros casos usa-se 'em que/no qual'."}, {"m": "Português", "q": "Em 'A ANPD, autarquia federal, publicou o edital', as vírgulas isolam um aposto explicativo.", "g": true, "e": "Aposto explicativo entre vírgulas."}, {"m": "Português", "q": "A palavra 'exceção' é grafada com 'ss' na ortografia oficial.", "g": false, "e": "Exceção escreve-se com 'ç'."}, {"m": "Português", "q": "Em 'Ele não só estudou, mas também praticou', há relação de oposição entre as orações.", "g": false, "e": "Correlação aditiva 'não só... mas também'."}, {"m": "Português", "q": "O pronome em 'Entregaram-lhe o relatório' exerce função de objeto indireto.", "g": true, "e": "Entregar algo a alguém: lhe = objeto indireto."}, {"m": "Português", "q": "Em 'Se ele vir amanhã, começamos', o verbo 'vir' está no futuro do subjuntivo de 'ver'.", "g": false, "e": "'Vir' é futuro do subjuntivo de 'vir' (ele vier seria de vir? atenção: vir→se ele vier; ver→se ele vir). A forma 'vir' é do verbo ver."}, {"m": "Português", "q": "A reescrita de 'É proibido entrada' para 'É proibida a entrada' mantém a correção gramatical.", "g": true, "e": "Com artigo, o particípio concorda: proibida a entrada."}, {"m": "Português", "q": "Em textos dissertativos, a tese deve ser apresentada apenas na conclusão.", "g": false, "e": "A tese normalmente aparece na introdução e é retomada na conclusão."}, {"m": "Ética e Adm", "q": "O Decreto 1.171/1994 aprova o Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal.", "g": true, "e": "Decreto nº 1.171/1994."}, {"m": "Ética e Adm", "q": "Segundo o Código de Ética, é vedado ao servidor público pleitear, solicitar ou receber qualquer tipo de ajuda financeira de quem tenha interesse em suas decisões.", "g": true, "e": "Vedações do Código de Ética do servidor."}, {"m": "Ética e Adm", "q": "A Lei 8.112/1990 prevê demissão para o servidor que se valer do cargo para lograr proveito pessoal em detrimento da dignidade da função pública.", "g": true, "e": "Art. 132, IX da Lei 8.112/1990."}, {"m": "Ética e Adm", "q": "Agências reguladoras federais são autarquias em regime especial, com autonomia administrativa e financeira.", "g": true, "e": "Lei 13.848/2019, art. 3º."}, {"m": "Ética e Adm", "q": "Os dirigentes das agências reguladoras podem ser exonerados livremente a qualquer tempo, sem mandato e só perdem o cargo nas hipóteses previstas em lei.", "g": false, "e": "Lei 9.986/2000 e Lei 13.848/2019: mandato e estabilidade reforçada."}, {"m": "Ética e Adm", "q": "A Análise de Impacto Regulatório (AIR) é facultativa para atos normativos de interesse geral das agências reguladoras.", "g": false, "e": "Lei 13.848/2019, art. 6º: AIR precede propostas de atos normativos de interesse geral, ressalvadas hipóteses de dispensa."}, {"m": "Ética e Adm", "q": "O poder de polícia administrativa caracteriza-se pela discricionariedade, autoexecutoriedade e coercibilidade.", "g": true, "e": "Atributos clássicos do poder de polícia."}, {"m": "Ética e Adm", "q": "A administração indireta compreende apenas autarquias e fundações públicas.", "g": false, "e": "DL 200/1967 e CF art. 37, XIX."}, {"m": "Ética e Adm", "q": "O princípio da legalidade, para a administração pública, significa que ela só pode fazer o que a lei autoriza.", "g": true, "e": "Legalidade administrativa é mais restrita que a dos particulares."}, {"m": "Ética e Adm", "q": "A LINDB determina que decisões administrativas considerem as consequências práticas da decisão.", "g": true, "e": "Art. 20 da LINDB (Lei 13.655/2018)."}, {"m": "Ética e Adm", "q": "A Lei de Liberdade Econômica estabelece a presunção de boa-fé do particular perante o poder público.", "g": true, "e": "Lei 13.874/2019."}, {"m": "Ética e Adm", "q": "Regulação responsiva propõe respostas graduais e proporcionais, escalando a intervenção conforme o comportamento do regulado.", "g": true, "e": "Pirâmide de Ayres & Braithwaite: persuasão na base, sanção no topo."}, {"m": "Ética e Adm", "q": "Assimetria de informação pode gerar seleção adversa e risco moral.", "g": true, "e": "Conceitos centrais de economia da regulação."}, {"m": "Ética e Adm", "q": "Externalidade negativa ocorre quando um agente beneficia terceiros sem ser compensado.", "g": false, "e": "Ex.: poluição; fundamento clássico para regulação."}, {"m": "Ética e Adm", "q": "A teoria da captura sustenta que reguladores podem passar a atender aos interesses dos regulados em vez do interesse público.", "g": true, "e": "Stigler e a teoria econômica da regulação."}, {"m": "Ética e Adm", "q": "Sandbox regulatório é ambiente controlado para testar inovações sob supervisão do regulador, com regras flexibilizadas temporariamente.", "g": true, "e": "Instrumento de regulação experimental."}, {"m": "Estatística", "q": "A média é menos sensível a valores extremos (outliers) do que a mediana.", "g": false, "e": "Mediana é medida robusta de posição."}, {"m": "Estatística", "q": "Se a correlação entre X e Y é 0,9, pode-se afirmar que X causa Y.", "g": false, "e": "Correlação não implica causalidade."}, {"m": "Estatística", "q": "Um intervalo de confiança de 95% significa que há 95% de probabilidade de o parâmetro estar dentro daquele intervalo específico já calculado.", "g": false, "e": "Interpretação frequentista: 95% dos intervalos construídos assim contêm o parâmetro; o parâmetro é fixo."}, {"m": "Estatística", "q": "O erro tipo I consiste em não rejeitar a hipótese nula quando ela é falsa.", "g": false, "e": "Erro tipo I = falso positivo."}, {"m": "Estatística", "q": "Aumentar o tamanho da amostra, mantidas as demais condições, tende a reduzir o erro padrão da média.", "g": true, "e": "Erro padrão = desvio/√n."}, {"m": "Estatística", "q": "Valor-p pequeno indica, necessariamente, efeito de grande relevância prática.", "g": false, "e": "Significância estatística ≠ relevância prática; amostras grandes detectam efeitos mínimos."}, {"m": "Estatística", "q": "Na regressão linear simples, R² representa a probabilidade de a hipótese nula ser verdadeira.", "g": false, "e": "Coeficiente de determinação."}, {"m": "Estatística", "q": "A ANOVA compara médias de três ou mais grupos por meio da razão entre variâncias.", "g": true, "e": "Teste F da análise de variância."}, {"m": "Estatística", "q": "Variáveis categóricas nominais possuem ordem natural entre suas categorias.", "g": false, "e": "Nominais não têm ordem; ordinais têm."}, {"m": "Estatística", "q": "O desvio padrão é a raiz quadrada da variância.", "g": true, "e": "Definição."}, {"m": "Estatística", "q": "Em uma distribuição normal, cerca de 95% dos valores estão a até dois desvios padrão da média.", "g": true, "e": "Regra empírica: 68-95-99,7."}, {"m": "Estatística", "q": "Amostragem aleatória simples garante que a amostra será exatamente representativa da população em todas as características.", "g": false, "e": "Garante ausência de viés sistemático, não representatividade exata em cada amostra."}, {"m": "Estatística", "q": "Multicolinearidade perfeita impede a estimação única dos coeficientes por mínimos quadrados ordinários.", "g": true, "e": "Matriz X'X singular."}, {"m": "Estatística", "q": "O teorema central do limite afirma que a média amostral tende à normalidade conforme n cresce, sob condições usuais.", "g": true, "e": "Base da inferência clássica."}, {"m": "Python e Dados", "q": "Em Python, listas são imutáveis e tuplas são mutáveis.", "g": false, "e": "List mutável; tuple imutável."}, {"m": "Python e Dados", "q": "Em Python, o resultado de 7 // 2 é 3,5.", "g": false, "e": "// é divisão inteira: 7//2 = 3."}, {"m": "Python e Dados", "q": "Dicionários em Python não preservam a ordem de inserção das chaves em nenhuma versão.", "g": false, "e": "Comportamento garantido a partir do Python 3.7."}, {"m": "Python e Dados", "q": "A função len() retorna o número de itens de uma lista.", "g": true, "e": "len(lista)."}, {"m": "Python e Dados", "q": "Em Python, 'a' + 1 resulta em 'a1'.", "g": false, "e": "TypeError: não concatena str com int sem conversão."}, {"m": "Python e Dados", "q": "Valores ausentes devem sempre ser removidos, pois imputação nunca é adequada.", "g": false, "e": "A escolha depende do mecanismo de ausência e do objetivo; imputação pode ser melhor."}, {"m": "Python e Dados", "q": "Vazamento de informação (data leakage) ocorre quando o modelo usa, no treino, informação que não estaria disponível na predição.", "g": true, "e": "Infla o desempenho estimado."}, {"m": "Python e Dados", "q": "Normalização e padronização são procedimentos idênticos.", "g": false, "e": "Normalização reescala para faixa (ex. 0-1); padronização usa média e desvio (z-score)."}, {"m": "Python e Dados", "q": "Em SQL, a cláusula HAVING filtra linhas antes do agrupamento, e WHERE filtra após o GROUP BY.", "g": false, "e": "Ordem lógica de execução."}, {"m": "Python e Dados", "q": "Uma chave primária pode conter valores nulos em um banco relacional.", "g": false, "e": "Chave primária é única e não nula."}, {"m": "Python e Dados", "q": "Modelagem dimensional usa tabelas fato e dimensão, típicas de data warehouses.", "g": true, "e": "Esquema estrela/floco de neve."}, {"m": "Python e Dados", "q": "CRISP-DM é uma metodologia de processo para projetos de mineração/ciência de dados.", "g": true, "e": "Fases: negócio, dados, preparação, modelagem, avaliação, implantação."}, {"m": "ML e IA", "q": "Sobreajuste (overfitting) é quando o modelo é simples demais e não captura o padrão dos dados de treino.", "g": false, "e": "Alto desempenho no treino, baixo no teste."}, {"m": "ML e IA", "q": "Validação cruzada ajuda a estimar o desempenho de generalização do modelo.", "g": true, "e": "K-fold e variantes."}, {"m": "ML e IA", "q": "Acurácia alta garante que o modelo é bom mesmo com classes muito desbalanceadas.", "g": false, "e": "Com 99% de uma classe, prever sempre a majoritária dá 99% de acurácia sem aprender nada."}, {"m": "ML e IA", "q": "Precisão é a proporção de verdadeiros positivos entre todos os positivos reais.", "g": false, "e": "Precisão = VP/(VP+FP)."}, {"m": "ML e IA", "q": "Sensibilidade (recall) é a proporção de positivos reais corretamente identificados.", "g": true, "e": "Recall = VP/(VP+FN)."}, {"m": "ML e IA", "q": "Aumentar a complexidade do modelo sempre reduz o viés e a variância simultaneamente.", "g": false, "e": "Trade-off viés-variância: mais complexidade tende a reduzir viés e aumentar variância."}, {"m": "ML e IA", "q": "Aprendizado não supervisionado trabalha com dados rotulados.", "g": false, "e": "Não supervisionado: sem rótulos (agrupamento, redução de dimensionalidade)."}, {"m": "ML e IA", "q": "Redes neurais convolucionais são inadequadas para imagens, servindo apenas para textos.", "g": false, "e": "CNNs exploram localidade espacial."}, {"m": "ML e IA", "q": "Transformers baseiam-se no mecanismo de atenção.", "g": true, "e": "Arquitetura 'Attention is all you need'."}, {"m": "ML e IA", "q": "Modelos de linguagem generativos podem produzir informações falsas com aparência de verdade (alucinação).", "g": true, "e": "Risco conhecido de LLMs; exige supervisão humana."}, {"m": "ML e IA", "q": "Explicabilidade é irrelevante quando o modelo tem alta acurácia em decisões que afetam direitos das pessoas.", "g": false, "e": "Decisões automatizadas exigem transparência e possibilidade de revisão (LGPD art. 20)."}, {"m": "ML e IA", "q": "O titular tem direito a solicitar revisão de decisões tomadas unicamente com base em tratamento automatizado de dados pessoais.", "g": true, "e": "Art. 20 da LGPD."}, {"m": "ML e IA", "q": "Ensembles como florestas aleatórias combinam múltiplos modelos para melhorar a predição.", "g": true, "e": "Bagging/boosting."}, {"m": "ML e IA", "q": "Viés algorítmico pode surgir de dados históricos que refletem discriminação passada.", "g": true, "e": "Dados enviesados geram modelos enviesados."}, {"m": "Economia", "q": "Em concorrência perfeita, cada empresa define livremente o preço de mercado.", "g": false, "e": "Nenhuma firma influencia o preço de mercado."}, {"m": "Economia", "q": "Monopólio natural ocorre quando uma única empresa produz a custo menor que várias, devido a economias de escala.", "g": true, "e": "Fundamento para regulação de setores de rede."}, {"m": "Economia", "q": "Bens públicos são não rivais e não excludentes.", "g": true, "e": "Ex.: iluminação pública."}, {"m": "Economia", "q": "Regulação por price cap limita o preço máximo, incentivando eficiência do regulado.", "g": true, "e": "Regulação por incentivos."}, {"m": "Economia", "q": "Falha de governo é a situação em que a intervenção estatal gera resultados piores que o mercado sem intervenção.", "g": true, "e": "Contraponto às falhas de mercado."}, {"m": "Economia", "q": "A agenda regulatória é instrumento de planejamento e transparência das ações normativas da agência.", "g": true, "e": "Lei 13.848/2019 prevê agenda regulatória."}];
+const TEMAS=[
+"Uma empresa sofreu vazamento de dados de 2 milhões de clientes e demorou 40 dias para comunicar a ANPD. Analise as obrigações do controlador e as sanções cabíveis segundo a LGPD.",
+"Um sistema de IA usado para triagem de currículos passou a reprovar sistematicamente candidatas mulheres. Discuta viés algorítmico, direitos do titular e o papel fiscalizatório da ANPD.",
+"Explique como a Análise de Impacto Regulatório pode melhorar a qualidade das normas da ANPD, citando etapas e benefícios.",
+"Uma plataforma digital coleta dados de crianças sem consentimento dos responsáveis para publicidade direcionada. Analise à luz da LGPD e do ECA Digital.",
+"Discorra sobre regulação responsiva aplicada à proteção de dados: quando persuadir, quando sancionar?",
+"Um órgão público quer usar dados pessoais para treinar um modelo preditivo de políticas sociais. Quais cuidados a LGPD exige?",
+"Explique a diferença entre significância estatística e relevância prática em estudos que embasam decisões regulatórias.",
+"Como técnicas de ciência de dados podem apoiar a fiscalização da ANPD sem violar a privacidade dos cidadãos?"];
+let estado=JSON.parse(localStorage.getItem('anpd')||'{"resp":[],"simulados":[],"plano":{},"disc":[]}');
+function salvar(){localStorage.setItem('anpd',JSON.stringify(estado))}
+function ir(aba){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('ativo',b.dataset.aba===aba));
+document.querySelectorAll('main section').forEach(s=>s.classList.toggle('oculto',s.id!=='aba-'+aba));window.scrollTo(0,0);atualizarPainel()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>ir(b.dataset.aba));
+const prova=new Date('2027-04-18T13:00:00-03:00');const dias=Math.ceil((prova-new Date())/864e5);
+document.getElementById('dias').textContent=dias>0?('faltam '+dias+' dias para a prova'):'prova hoje!';
+const materias=[...new Set(BANCO.map(q=>q.m))];
+document.getElementById('treino-materia').innerHTML='<option>Todas</option>'+materias.map(m=>'<option>'+m+'</option>').join('');
+document.getElementById('disc-tema').innerHTML=TEMAS.map((t,i)=>'<option value="'+i+'">Tema '+(i+1)+'</option>').join('');
+function embaralhar(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function registrar(q,resposta){estado.resp.push({m:q.m,g:q.g,r:resposta,t:Date.now()});salvar()}
+let treino={lista:[],i:0};
+function iniciarTreino(){const m=document.getElementById('treino-materia').value;
+treino={lista:embaralhar(BANCO.filter(q=>m==='Todas'||q.m===m)),i:0};mostrarTreino()}
+function mostrarTreino(){const a=document.getElementById('treino-area');
+if(treino.i>=treino.lista.length){a.innerHTML='<p class="pergunta">Fim desta rodada. Embaralhe e repita — repetição com explicação é o que fixa.</p><button class="acao" onclick="iniciarTreino()">Nova rodada</button>';return}
+const q=treino.lista[treino.i];
+a.innerHTML='<div class="barra"><i style="width:'+(100*treino.i/treino.lista.length)+'%"></i></div><p class="pequeno">Item '+(treino.i+1)+' de '+treino.lista.length+'</p><p class="materia">'+q.m+'</p><p class="pergunta">'+q.q+'</p><div class="respostas"><button onclick="responderTreino(true)">Certo</button><button onclick="responderTreino(false)">Errado</button></div><div id="treino-fb"></div>'}
+function responderTreino(r){const q=treino.lista[treino.i];registrar(q,r);const ok=r===q.g;
+document.getElementById('treino-fb').innerHTML='<div class="feedback '+(ok?'ok':'erro')+'"><b>'+(ok?'✅ Acertou (+1)':'❌ Errou (−1)')+'.</b> Gabarito: <b>'+(q.g?'Certo':'Errado')+'</b>.<br>'+q.e+'</div><p><button class="acao" onclick="treino.i++;mostrarTreino()">Próximo item</button></p>';atualizarPainel()}
+let sim={lista:[],i:0,resp:[],inicio:0};
+function iniciarSimulado(){const n=+document.getElementById('sim-qtd').value;
+sim={lista:embaralhar(BANCO).slice(0,n),i:0,resp:[],inicio:Date.now()};mostrarSim()}
+function mostrarSim(){const a=document.getElementById('sim-area');
+if(sim.i>=sim.lista.length)return finalizarSim();
+const q=sim.lista[sim.i];
+a.innerHTML='<div class="barra"><i style="width:'+(100*sim.i/sim.lista.length)+'%"></i></div><p class="pequeno">Item '+(sim.i+1)+' de '+sim.lista.length+' • tempo decorrido: '+Math.round((Date.now()-sim.inicio)/60000)+' min</p><p class="materia">'+q.m+'</p><p class="pergunta">'+q.q+'</p><div class="respostas"><button onclick="responderSim(true)">Certo</button><button onclick="responderSim(false)">Errado</button><button onclick="responderSim(null)">Branco (0)</button></div>'}
+function responderSim(r){sim.resp.push(r);sim.i++;mostrarSim()}
+function finalizarSim(){let ac=0,er=0,br=0;const porM={};
+sim.lista.forEach((q,i)=>{const r=sim.resp[i];registrar(q,r);
+porM[q.m]=porM[q.m]||{ac:0,er:0,br:0};
+if(r===null){br++;porM[q.m].br++}else if(r===q.g){ac++;porM[q.m].ac++}else{er++;porM[q.m].er++}});
+const liq=ac-er,total=sim.lista.length,meta=Math.round(total*0.7);
+estado.simulados.push({data:new Date().toISOString(),total,ac,er,br,liq});salvar();
+let html='<h3>Resultado: '+liq+' pontos líquidos de '+total+' ('+Math.round(100*liq/total)+'%)</h3><p>Acertos '+ac+' • Erros '+er+' • Brancos '+br+' • Meta proporcional (70%): '+meta+' pontos. '+(liq>=meta?'🎉 Na meta!':'Faltam '+(meta-liq)+' pontos líquidos — veja as matérias abaixo.')+'</p><table><tr><th>Matéria</th><th>Acertos</th><th>Erros</th><th>Brancos</th><th>Líquido</th></tr>';
+for(const m in porM)html+='<tr><td>'+m+'</td><td>'+porM[m].ac+'</td><td>'+porM[m].er+'</td><td>'+porM[m].br+'</td><td><b>'+(porM[m].ac-porM[m].er)+'</b></td></tr>';
+html+='</table><h3>Revisão dos erros</h3>';
+sim.lista.forEach((q,i)=>{if(sim.resp[i]!==null&&sim.resp[i]!==q.g)html+='<div class="feedback erro"><b>'+q.m+' — gabarito '+(q.g?'Certo':'Errado')+'.</b> '+q.q+'<br><i>'+q.e+'</i></div>'});
+html+='<p><button class="acao" onclick="iniciarSimulado()">Novo simulado</button></p>';
+document.getElementById('sim-area').innerHTML=html;atualizarPainel()}
+function atualizarPainel(){const r=estado.resp;let ac=0,er=0,br=0;const porM={};
+r.forEach(x=>{porM[x.m]=porM[x.m]||{ac:0,er:0,br:0};
+if(x.r===null){br++;porM[x.m].br++}else if(x.r===x.g){ac++;porM[x.m].ac++}else{er++;porM[x.m].er++}});
+document.getElementById('k-respondidas').textContent=r.length;
+document.getElementById('k-liquido').textContent=ac-er;
+document.getElementById('k-aproveit').textContent=r.length?Math.round(100*(ac-er)/r.length)+'%':'—';
+document.getElementById('k-simulados').textContent=estado.simulados.length;
+let html='<table><tr><th>Matéria</th><th>Itens</th><th>Acertos</th><th>Erros</th><th>Brancos</th><th>Líquido</th></tr>';
+for(const m of materias){const p=porM[m]||{ac:0,er:0,br:0};html+='<tr><td>'+m+'</td><td>'+(p.ac+p.er+p.br)+'</td><td>'+p.ac+'</td><td>'+p.er+'</td><td>'+p.br+'</td><td><b>'+(p.ac-p.er)+'</b></td></tr>'}
+document.getElementById('prog-materias').innerHTML=html+'</table>';
+document.getElementById('prog-simulados').innerHTML=estado.simulados.length?('<table><tr><th>Data</th><th>Itens</th><th>Acertos</th><th>Erros</th><th>Brancos</th><th>Líquido</th></tr>'+estado.simulados.slice().reverse().map(s=>'<tr><td>'+new Date(s.data).toLocaleDateString('pt-BR')+'</td><td>'+s.total+'</td><td>'+s.ac+'</td><td>'+s.er+'</td><td>'+s.br+'</td><td><b>'+s.liq+'</b></td></tr>').join('')+'</table>'):'<p class="pequeno">Nenhum simulado ainda. Comece pelo diagnóstico de 30 itens.</p>';
+document.getElementById('disc-salvos').innerHTML=estado.disc.length?'<h3>Textos salvos</h3>'+estado.disc.slice().reverse().map(d=>'<div class="feedback"><b>'+new Date(d.data).toLocaleDateString('pt-BR')+'</b> — '+d.tema.slice(0,80)+'…<br><span class="pequeno">'+d.texto.slice(0,300)+'…</span></div>').join(''):''}
+document.querySelectorAll('[data-plano]').forEach(c=>{c.checked=!!estado.plano[c.dataset.plano];
+c.onchange=()=>{estado.plano[c.dataset.plano]=c.checked;salvar()}});
+function mostrarTema(){document.getElementById('disc-enunciado').textContent=TEMAS[+document.getElementById('disc-tema').value]}
+document.getElementById('disc-tema').onchange=mostrarTema;
+function novoTema(){const s=document.getElementById('disc-tema');s.value=Math.floor(Math.random()*TEMAS.length);mostrarTema()}
+mostrarTema();
+document.getElementById('disc-texto').oninput=e=>{const p=e.target.value.trim().split(/\s+/).filter(Boolean).length;
+document.getElementById('disc-contagem').textContent=p+' palavras (~'+Math.max(0,Math.round(p/9))+' linhas)'};
+let cron={t:0,rodando:false,id:null};
+function cronometro(){if(cron.rodando){clearInterval(cron.id);cron.rodando=false;return}
+cron.rodando=true;cron.id=setInterval(()=>{cron.t++;const m=String(Math.floor(cron.t/60)).padStart(2,'0'),s=String(cron.t%60).padStart(2,'0');
+document.getElementById('disc-tempo').textContent=m+':'+s},1000)}
+function salvarDiscursiva(){const texto=document.getElementById('disc-texto').value.trim();
+if(!texto)return alert('Escreva o texto primeiro.');
+estado.disc.push({data:new Date().toISOString(),tema:TEMAS[+document.getElementById('disc-tema').value],texto});salvar();atualizarPainel();
+alert('Texto salvo. Cole aqui no chat com o Muse para correção detalhada.')}
+atualizarPainel();
+</script></body></html>
